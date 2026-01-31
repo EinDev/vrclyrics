@@ -10,12 +10,36 @@ A tool to sync song lyrics from Genius, Spotify, and LRCLIB to VRChat's chatbox 
 - **VRChat OSC**: Sends the current and next lyric lines to the VRChat chatbox.
 
 ## Prerequisites
+
+### Recommended (Docker)
+- [Docker](https://www.docker.com/) and [Docker Compose](https://docs.docker.com/compose/)
+
+### Alternative (Manual)
 - Python 3.8+
 - [FFmpeg](https://ffmpeg.org/) (required for song recognition)
 - A Spotify Developer account (for Spotify Sync)
 - A Genius API token (for Song Search)
 
 ## Installation
+
+### Method 1: Docker (Recommended)
+
+1. **Clone the repository**:
+   ```bash
+   git clone <repository-url>
+   cd vrclyrics
+   ```
+
+2. **Set up environment variables**:
+   Create a `.env` file in the root directory (see [Environment Variables](#environment-variables)).
+
+3. **Run with Docker Compose**:
+   ```bash
+   docker-compose up -d
+   ```
+   The application will be available at `http://127.0.0.1:8080`.
+
+### Method 2: Manual Installation
 
 1. **Clone the repository**:
    ```bash
@@ -76,11 +100,3 @@ VRC_OSC_PORT=9000
    - If the song has synced lyrics on LRCLIB, it will advance automatically.
 4. **Manual Mode**: Paste lyrics into the textarea and click **Load Lyrics**. Use **Space**, **Right Arrow**, or **Down Arrow** to advance to the next line. Use **Left Arrow** or **Up Arrow** to go back.
 5. **Shazam**: Select your audio input and click **Recognize Song**.
-
-## Docker (Optional)
-
-You can also run the application using Docker:
-
-```bash
-docker-compose up -d
-```
