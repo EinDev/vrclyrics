@@ -1,5 +1,7 @@
 # VRC Lyrics v1.0.0
 
+![VRC Lyrics](docs/images/lyrics.png)
+
 A tool to sync song lyrics from Genius, Spotify, and LRCLIB to VRChat's chatbox via OSC. It also supports song recognition via Shazam.
 
 ## Features
