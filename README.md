@@ -24,14 +24,11 @@ A tool to sync song lyrics from Genius, Spotify, and LRCLIB to VRChat's chatbox 
 
 ### Method 1: Docker (Recommended)
 
-1. **Clone the repository**:
-   ```bash
-   git clone <repository-url>
-   cd vrclyrics
-   ```
+1. **Download `docker-compose.yml`**:
+   Download the `docker-compose.yml` file from the repository.
 
 2. **Set up environment variables**:
-   Create a `.env` file in the root directory (see [Environment Variables](#environment-variables)).
+   Create a `.env` file in the same directory (see [Environment Variables](#environment-variables)).
 
 3. **Run with Docker Compose**:
    ```bash
@@ -39,11 +36,11 @@ A tool to sync song lyrics from Genius, Spotify, and LRCLIB to VRChat's chatbox 
    ```
    The application will be available at `http://127.0.0.1:8080`.
 
-### Method 2: Manual Installation
+### Method 2: Manual Installation (Development)
 
 1. **Clone the repository**:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/EinDev/vrclyrics.git
    cd vrclyrics
    ```
 

@@ -1,6 +1,6 @@
 services:
   vrclyrics:
-    build: .
+    image: ghcr.io/eindev/vrclyrics:latest
     ports:
       - "8080:8080"
     env_file:
@@ -12,7 +12,7 @@ services:
       - ./cache:/app/cache
 
   vrclyrics-debug:
-    build: .
+    image: ghcr.io/eindev/vrclyrics:latest
     profiles: [debug]
     command: python -m debugpy --listen 0.0.0.0:5678 --wait-for-client server.py
     ports:
