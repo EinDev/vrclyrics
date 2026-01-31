@@ -1,0 +1,27 @@
+services:
+  vrclyrics:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      - VRC_OSC_IP=host.docker.internal
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./cache:/app/cache
+
+  vrclyrics-debug:
+    build: .
+    profiles: [debug]
+    command: python -m debugpy --listen 0.0.0.0:5678 --wait-for-client server.py
+    ports:
+      - "8080:8080"
+      - "5678:5678"
+    env_file:
+      - .env
+    environment:
+      - VRC_OSC_IP=host.docker.internal
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./cache:/app/cache

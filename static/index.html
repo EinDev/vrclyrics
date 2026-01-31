@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VRC Lyrics</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>VRC Lyrics</h1>
+    </header>
+
+    <div class="container">
+        <!-- Input Section -->
+        <div id="input-section">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search for a song (e.g. Never Gonna Give You Up)" onkeydown="if(event.key==='Enter')searchSong()">
+                <button onclick="searchSong()" id="search-btn">&#128269; Search</button>
+                <button onclick="searchCurrentSpotifySong()" id="spotify-search-btn">&#63744; Search Current Song</button>
+            </div>
+            
+            <div class="recognition-container">
+                <div class="spotify-container">
+                    <button onclick="loginSpotify()" id="spotify-login-btn">Login to Spotify</button>
+                    <div id="spotify-status" class="spotify-status" style="display:none;">
+                        <div class="spotify-main-info">
+                            <span id="spotify-track-info"></span>
+                            <div class="spotify-progress-container">
+                                <span id="spotify-time-current">0:00</span>
+                                <div class="progress-bar-bg">
+                                    <div id="spotify-progress-bar" class="progress-bar-fill"></div>
+                                </div>
+                                <span id="spotify-time-total">0:00</span>
+                            </div>
+                        </div>
+                        <div class="spotify-controls-row">
+                            <div class="delay-control">
+                                <label for="sync-delay">Delay (s):</label>
+                                <input type="number" id="sync-delay" value="0" step="0.1" class="delay-input" onchange="syncDelayInputs(this)" oninput="syncDelayInputs(this)">
+                            </div>
+                            <div class="sync-toggle-wrapper">
+                                <label class="switch">
+                                    <input type="checkbox" id="spotify-sync-toggle" onchange="toggleSpotifySync(event)">
+                                    <span class="slider round"></span>
+                                </label>
+                                <span>Sync</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="device-selector">
+                    <label for="audio-source"><span>&#127897;</span> Audio Input:</label>
+                    <div class="select-wrapper">
+                        <select id="audio-source"></select>
+                    </div>
+                </div>
+                <button onclick="recognizeSong()" id="recognize-btn">&#127897; Recognize Song</button>
+                
+                <div id="recognition-overlay" class="recognition-overlay" style="display: none;">
+                    <div class="recognition-content">
+                        <div class="visualizer-container">
+                            <canvas id="visualizer"></canvas>
+                            <div class="shazam-circle"></div>
+                        </div>
+                        <div id="recognition-status" class="recognition-status"></div>
+                        <button onclick="stopRecognition()" class="cancel-btn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-status" id="search-status"></div>
+            <div class="search-results" id="search-results"></div>
+            <div class="divider">or paste lyrics manually</div>
+            <textarea id="lyrics-input" placeholder="Paste your song lyrics here, one line per line..."></textarea>
+            <button onclick="loadLyrics()">&#9654; Load Lyrics</button>
+        </div>
+
+        <!-- Display Section -->
+        <div id="display-section">
+            <div class="controls">
+                <div class="delay-control">
+                    <label for="sync-delay-display">Delay (s):</label>
+                    <input type="number" id="sync-delay-display" value="0" step="0.1" class="delay-input" onchange="syncDelayInputs(this)" oninput="syncDelayInputs(this)">
+                </div>
+                <button onclick="resetLyrics()" id="reset-btn">&#9198; Back to Start</button>
+                <button onclick="editLyrics()" id="edit-btn">&#9998; Edit Lyrics</button>
+                <button onclick="clearLyrics()" id="clear-btn">&#128465; Back to menu</button>
+                <button onclick="clearChatbox()" id="clear-chat-btn">&#128172; Clear Chatbox</button>
+                <button onclick="resendLine()" id="resend-btn" title="Re-send current line">&#8635;</button>
+                <button onclick="toggleSpotifySync(event)" id="sync-mode-toggle-btn" class="sync-mode-btn">Sync Mode: Off</button>
+            </div>
+
+            <div class="lyrics-viewer" onclick="nextLine()" id="lyrics-viewer">
+                <div id="viewer-line-progress" class="viewer-line-progress"></div>
+                <div class="line-label current-line-label">Now</div>
+                <div class="current-line" id="current-line"></div>
+                <div class="line-label next-line-label">Next</div>
+                <div class="next-line" id="next-line"></div>
+                <div class="progress" id="progress"></div>
+                <div class="click-hint">click or press space to advance</div>
+            </div>
+
+            <div class="full-lyrics" id="full-lyrics"></div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
