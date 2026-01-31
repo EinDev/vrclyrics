@@ -24,6 +24,10 @@ A tool to sync song lyrics from Genius, Spotify, and LRCLIB to VRChat's chatbox 
 
 ### Method 1: Docker (Recommended)
 
+The easiest way to run VRC Lyrics is using Docker and the pre-built image from the [GitHub Container Registry](https://github.com/EinDev/vrclyrics/pkgs/container/vrclyrics).
+
+#### Option A: Docker Compose (Recommended)
+
 1. **Download `docker-compose.yml`**:
    Download the `docker-compose.yml` file from the repository.
 
@@ -35,6 +39,20 @@ A tool to sync song lyrics from Genius, Spotify, and LRCLIB to VRChat's chatbox 
    docker-compose up -d
    ```
    The application will be available at `http://127.0.0.1:8080`.
+
+#### Option B: Docker Run
+
+If you prefer to run the container directly:
+
+```bash
+docker run -d \
+  --name vrclyrics \
+  -p 8080:8080 \
+  --env-file .env \
+  ghcr.io/eindev/vrclyrics:latest
+```
+
+*Note: Ensure your `.env` file is in the current directory.*
 
 ### Method 2: Manual Installation (Development)
 
