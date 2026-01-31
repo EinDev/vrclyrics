@@ -12,9 +12,11 @@ import uuid
 from .utils import log
 
 class SpotifyProvider:
-    def __init__(self, client_id, client_secret, redirect_uri):
-        self.sp_oauth = None
-        if client_id and client_secret:
+    def __init__(self, client_id, client_secret, redirect_uri, oauth_client=None):
+        self.sp_oauth = oauth_client
+        if self.sp_oauth:
+            log("Spotify integration initialized (custom client).")
+        elif client_id and client_secret:
             self.sp_oauth = SpotifyOAuth(
                 client_id=client_id,
                 client_secret=client_secret,
@@ -40,14 +42,19 @@ class SpotifyProvider:
         token_info = self.get_cached_token()
         if not token_info:
             return None
-        sp = spotipy.Spotify(auth=token_info['access_token'])
+        return await self._get_spotify_playback(token_info['access_token'])
+
+    async def _get_spotify_playback(self, access_token):
+        sp = spotipy.Spotify(auth=access_token)
         return await asyncio.to_thread(sp.current_playback)
 
 class GeniusProvider:
-    def __init__(self, api_token, cache_manager):
+    def __init__(self, api_token, cache_manager, genius_client=None):
         self.cache_manager = cache_manager
-        self.genius = None
-        if api_token:
+        self.genius = genius_client
+        if self.genius:
+            log("Genius API initialized (custom client).")
+        elif api_token:
             self.genius = lyricsgenius.Genius(api_token, verbose=False, timeout=30, retries=3)
             self.genius.remove_section_headers = True
             self.genius.skip_non_songs = True
@@ -154,8 +161,8 @@ class LrcLibProvider:
             return 500, {"error": str(e)}
 
 class RecognitionManager:
-    def __init__(self):
-        self.shazam = Shazam()
+    def __init__(self, shazam_client=None):
+        self.shazam = shazam_client if shazam_client else Shazam()
 
     async def recognize_from_buffer(self, audio_buffer, session_id, elapsed):
         with tempfile.TemporaryDirectory() as tmp_dir:

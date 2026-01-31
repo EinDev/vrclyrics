@@ -6,8 +6,8 @@ from .utils import log
 class OSCManager:
     """Manages OSC messages with rate limiting and keep-alive re-sending."""
 
-    def __init__(self, ip, port, interval=1.5):
-        self.client = udp_client.SimpleUDPClient(ip, port)
+    def __init__(self, ip, port, interval=1.5, client=None):
+        self.client = client if client else udp_client.SimpleUDPClient(ip, port)
         self.interval = interval
         self.queue = asyncio.Queue()
         self.last_text = ""
@@ -20,7 +20,9 @@ class OSCManager:
         """Start the background worker."""
         if self.worker_task is None:
             self.worker_task = asyncio.create_task(self._worker())
-            log(f"[OSC] Rate-limit worker started. Sending to {self.client._address}:{self.client._port}")
+            address = getattr(self.client, "_address", "unknown")
+            port = getattr(self.client, "_port", "unknown")
+            log(f"[OSC] Rate-limit worker started. Sending to {address}:{port}")
 
     async def stop(self):
         """Stop the background worker."""
