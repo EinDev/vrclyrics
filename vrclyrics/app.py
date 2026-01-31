@@ -4,6 +4,7 @@ import uuid
 import json
 import aiohttp
 from aiohttp import web
+from . import __version__
 from .utils import log
 from .compression import parse_lrc, compress_synced_lyrics
 
@@ -178,7 +179,7 @@ class VRCLyricsApp:
         runner = web.AppRunner(self.app)
         await runner.setup()
         site = web.TCPSite(runner, '0.0.0.0', self.config.port)
-        log(f"Serving VRC Lyrics at http://127.0.0.1:{self.config.port}")
+        log(f"Serving VRC Lyrics v{__version__} at http://127.0.0.1:{self.config.port}")
         await site.start()
         try:
             while True:

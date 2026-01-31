@@ -1,6 +1,6 @@
-# VRC Lyrics
+# VRC Lyrics v1.0.0
 
-A tool to sync song lyrics from Genius and Spotify to VRChat's chatbox via OSC. It also supports song recognition via Shazam.
+A tool to sync song lyrics from Genius, Spotify, and LRCLIB to VRChat's chatbox via OSC. It also supports song recognition via Shazam.
 
 ## Features
 - **Spotify Sync**: Automatically fetch and sync lyrics for the song currently playing on Spotify.
@@ -74,7 +74,7 @@ VRC_OSC_PORT=9000
    - Click **Login to Spotify**.
    - Once authenticated, enable the **Sync** toggle.
    - If the song has synced lyrics on LRCLIB, it will advance automatically.
-4. **Manual Mode**: Paste lyrics into the textarea and click **Load Lyrics**. Click the lyrics display or press Space to advance.
+4. **Manual Mode**: Paste lyrics into the textarea and click **Load Lyrics**. Use **Space**, **Right Arrow**, or **Down Arrow** to advance to the next line. Use **Left Arrow** or **Up Arrow** to go back.
 5. **Shazam**: Select your audio input and click **Recognize Song**.
 
 ## Docker (Optional)

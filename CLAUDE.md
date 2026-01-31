@@ -20,7 +20,14 @@ docker compose up
 docker compose --profile debug up vrclyrics-debug
 ```
 
-Server listens on `http://127.0.0.1:8080`. No tests or linting are configured.
+Server listens on `http://127.0.0.1:8080`. Comprehensive tests are available in the `tests/` directory.
+
+## Testing
+
+```bash
+pip install -r requirements.txt
+pytest
+```
 
 ## Configuration
 
