@@ -1,4 +1,4 @@
-lyricsgenius==3.7.5
+lyricsgenius==3.7.6
 python-osc==1.9.3
 beautifulsoup4==4.14.3
 requests==2.32.5
